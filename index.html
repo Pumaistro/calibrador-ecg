@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calibrador de Señales | Lab SOSBI</title>
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <div class="dashboard">
+      <header class="header">
+        <h1>⚙️ Módulo de Calibración de Op-Amp</h1>
+        <p>Ajusta la ganancia del amplificador para aislar la señal del ECG (Valor entre 1 y 100).</p>
+      </header>
+
+      <main class="panel-control">
+        <div class="input-group">
+          <input type="number" id="input-ganancia" min="1" max="100" placeholder="Ej. 45">
+          <button id="btn-calibrar" class="btn-primary">Aplicar Ganancia</button>
+          <button id="btn-reiniciar" class="btn-secondary hidden">Reiniciar Sistema</button>
+        </div>
+
+        <div class="display-estado">
+          <h2 id="mensaje-feedback">Esperando ingreso de datos...</h2>
+          <p>Intentos realizados: <span id="contador-intentos">0</span></p>
+        </div>
+
+        <div class="registro-trazabilidad">
+          <h3>📋 Historial de Ajustes</h3>
+          <ul id="lista-intentos"></ul>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>Operador en turno autorizado - ID: 321078515</p>
+      </footer>
+    </div>
+    <!-- Vite inyectará el JS aquí como un módulo -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
